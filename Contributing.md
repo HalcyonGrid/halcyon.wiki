@@ -20,7 +20,15 @@ All submissions, including submissions by project members, require review. We us
 
 ## Coding style
 
-Please make sure to match the style of the existing code. (TODO: define the actual style...)
+Please make sure to match the style of the existing code.
+
+New code is to be written in the Visual Studio style:
+* Indentation is 4 spaces, no tabs.
+* End of line marker is the singular newline: eg: '\n'
+* Encoding is UTF-8 with or without BOM.
+* U.S. based spelling: `initialize`, ok; `initialise`, no. I won't go into which is more correct for English, or the historical view, but just go for it for this project.
+* Braces on new lines, with few exceptions.
+* _et cetera_.
 
 ## File headers
 
