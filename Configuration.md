@@ -15,3 +15,5 @@ Linux or OSX:
 ```bash
 mono hc-database.exe --init --type core -h database_host -u database_username -p password
 ```
+
+After these commands run successfully, you should take a look at the Halcyon.sample.ini file in the bin/ directory and update it to reflect your MySQL and WHIP server locations. 
