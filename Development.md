@@ -7,6 +7,8 @@
 1. In the source code folder you'll find a file named `runprebuild.bat` - run this file to generate the project file for Visual Studio.
 1. Open the resulting project file in Visual Studio and build it!
 
+NOTE: If you downloaded a release zipfile under windows and compiled it, you will have to unblock all executable files in the /bin directory before halcyon will run properly. This can be done by using powershell as noted here: https://marcofranssen.nl/unblock-downloaded-files-with-powershell/
+
 ### Ubuntu Linux 64bit
 
 Linux support is a work in progress.  Right now it builds, but may not run like it should.
