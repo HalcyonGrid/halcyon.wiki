@@ -48,9 +48,7 @@ https://www.virtualbox.org/wiki/Downloads
 Netinstall AMD64 found in https://www.debian.org/releases/jessie/debian-installer/
 
 * Memory: 4 Gb
-* Video Memory: 128 Mb
-* Enable 3D Acceleration
-* Network: NAT Network
+* Network: Host Adapter
 
 Use the default disk settings (full disk)
 Install with no modules but “SSH tools” and “Utilities”
@@ -66,8 +64,6 @@ Open sources list, add Cassandra 3.7, then save in
 /etc/apt/sources.list
 
 ```
-#!BASH
-
 #Cassandra 3.7
 deb http://www.apache.org/dist/cassandra/debian 37x main
 deb-src http://www.apache.org/dist/cassandra/debian 37x main
@@ -79,8 +75,6 @@ deb http://http.debian.net/debian jessie-backports main
 Add keys
 
 ```
-#!BASH
-
     gpg --keyserver pgp.mit.edu --recv-keys F758CE318D77295D
     gpg --export --armor F758CE318D77295D | apt-key add -
 
@@ -94,8 +88,6 @@ Add keys
 Update packages and install Java & Cassandra
 
 ```
-#!BASH
-
     aptitude update
     aptitude install openjdk-8-jdk
     aptitude install Cassandra
@@ -104,11 +96,8 @@ Update packages and install Java & Cassandra
 See more here https://wiki.apache.org/cassandra/DebianPackaging
 
 ### 4: Install MySQL Database on Debian
-Install MySQL / Postgresql (use same user as root)
 
 ```
-#!BASH
-
     aptitude install mysql-server
 ```
 
@@ -119,8 +108,6 @@ When all components have been installed, we want to ensure connectivity between 
 On the Debian server, run the following command
 
 ```
-#!BASH
-
     nano /etc/network/interfaces
 ```
 
@@ -129,8 +116,6 @@ Ensure that the configuration looks similar to this (based on desired IP)
 
 
 ```
-#!BASH
-
 #The primary network interface
 allow-hotplug eth0
 iface eth0 inet static
@@ -145,8 +130,6 @@ iface eth0 inet static
 Restart the network interface
 
 ```
-#!BASH
-
 /etc/init.d/networking restart
 ```
 
@@ -157,7 +140,6 @@ Inside the Virtual Machine, make sure the network card is connected to the host 
 Edit the MySQL configuration /etc/mysql/my.cnf to use the following.
 
 ```
-#!BASH
 
 bind-address            = 10.0.2.10
 ```
@@ -166,7 +148,6 @@ bind-address            = 10.0.2.10
 Restart the database
 
 ```
-#!BASH
 
     /etc/init.d/mysql restart
 ```
@@ -175,14 +156,12 @@ Restart the database
 Create mysql user and setup proper permissions to access data
 
 ```
-#!BASH
 
     mysql -p
 ```
 
 
 ```
-#!SQL
 
     CREATE DATABASE inworldz;
     CREATE USER 'inworldz'@'%' IDENTIFIED BY ‘OperationPassword’;
@@ -193,7 +172,6 @@ Initialize the database on windows
 Given the default installation dir of halcyon was used on windows, adjust your root pass and run the following inside cmd.
 
 ```
-#!CMD
 
 C:\Dev\halcyon\bin\hc-database.exe --init --type core -h 10.0.2.10 -u inworldz -p OperationPassword
 ```
@@ -207,7 +185,6 @@ Test if the database is running: /etc/init.d/cassandra status
 try local connect
 
 ```
-#!BASH
 
 cqlsh
 ```
@@ -220,7 +197,6 @@ Cassandra does not provide any monitoring by itself, use netstat -c to keep an e
 Run the following commands ( you may want to adjust the download link accordingly https://github.com/InWorldz/whip-server/releases)
 
 ```
-#!BASH
 aptitude install libboost-all-dev -y
 mkdir /etc/whip
 mkdir /etc/whip/assets
@@ -259,14 +235,12 @@ exit 0
 Afterwards adjust permission and register the service accordingly
 
 ```
-#!BASH
 chmod 755 /etc/init.d/whip
 update-rc.d whip defaults
 ```
 
 Move over the whip configuration (and adjust it to your needs)
 ```
-#!BASH
 mv /etc/whip/whip.sample.cfg /etc/whip/whip.cfg
 nano /etc/whip/whip.cfg
 ```
