@@ -140,7 +140,6 @@ Inside the Virtual Machine, make sure the network card is connected to the host 
 Edit the MySQL configuration /etc/mysql/my.cnf to use the following.
 
 ```
-
 bind-address            = 10.0.2.10
 ```
 
@@ -148,31 +147,27 @@ bind-address            = 10.0.2.10
 Restart the database
 
 ```
-
-    /etc/init.d/mysql restart
+/etc/init.d/mysql restart
 ```
 
 
 Create mysql user and setup proper permissions to access data
 
 ```
-
-    mysql -p
+mysql -p
 ```
 
 
 ```
-
-    CREATE DATABASE inworldz;
-    CREATE USER 'inworldz'@'%' IDENTIFIED BY ‘OperationPassword’;
-    GRANT ALL PRIVILEGES ON inworldz TO 'inworldz'@'%';
+CREATE DATABASE inworldz;
+CREATE USER 'inworldz'@'%' IDENTIFIED BY ‘OperationPassword’;
+GRANT ALL PRIVILEGES ON inworldz TO 'inworldz'@'%';
 ```
 
 Initialize the database on windows
 Given the default installation dir of halcyon was used on windows, adjust your root pass and run the following inside cmd.
 
 ```
-
 C:\Dev\halcyon\bin\hc-database.exe --init --type core -h 10.0.2.10 -u inworldz -p OperationPassword
 ```
 
@@ -185,7 +180,6 @@ Test if the database is running: /etc/init.d/cassandra status
 try local connect
 
 ```
-
 cqlsh
 ```
 
@@ -251,11 +245,7 @@ nano /etc/whip/whip.cfg
 
 After compiling the source there are a few configuration changes that need to be completed before Halcyon will run.
 
-You should have the following components already installed and running:
-* A MySQL database instance
-* A [WHIP asset server](https://github.com/InWorldz/whip-server/releases) instance
-
-To initialize your database, navigate to the bin/ directory of halcyon in a command prompt and run one of the following commands, depending on your platform:
+To initialize your SQL database, navigate to the bin/ directory of halcyon in a command prompt and run one of the following commands, depending on your platform:
 
 In Windows:
 ```dos
@@ -271,6 +261,6 @@ mono hc-database.exe --init --type core -h database_host -u database_username -p
 
 After these commands run successfully, you should make a copy of Halcyon.sample.ini in the bin/ folder, rename the copy to Halcyon.ini, and update it to reflect your MySQL and WHIP server locations.
 
-# Configuration
+## Halcyon.ini configuration
 
 Todo
