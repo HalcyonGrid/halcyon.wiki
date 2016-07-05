@@ -1,4 +1,4 @@
-# Configuration
+# Installation
 
 Before the configuration and general installation procedure, please consider this overview to help plan your installation. 
 
@@ -271,6 +271,6 @@ mono hc-database.exe --init --type core -h database_host -u database_username -p
 
 After these commands run successfully, you should make a copy of Halcyon.sample.ini in the bin/ folder, rename the copy to Halcyon.ini, and update it to reflect your MySQL and WHIP server locations.
 
-## Halcyon.ini general guidance
+# Configuration
 
 Todo
