@@ -1,0 +1,18 @@
+The Halcyon region simulator, `Halcyon.exe`, supports a number of command-line switches to change the behavior of how the simulator runs.
+
+The arguments allowed can be entered in the Windows style ("/key:value", "-key") or Unix style ("--key=value" and "-key value").
+
+* `logconfig` This accepts a path to an alternate log4net config file.  The default is `Halcyon.exe.config` located in the same folder as the executable.  Example: `--logconfig=/etc/halycon/region1.config`
+* `background` This accepts either `true` or `false` as an input, the default is `false`.  When `false` the region allows control via the local console.  When `true` the region disables control via the local console.
+* `inifilemaster` This accepts a file path relative to the executable or a URL to an HTTP server with the INI contents.  See note below about loading multiple INI files.
+* `inidirectory` This accepts a folder path relative to the executable. Loads all "*.ini" in that folder.  See note below about loading multiple INI files.
+* `inifile` This accepts a file path relative to the executable or a URL to an HTTP server with the INI contents. Defaults to "Halcyon.ini". If the specified file doesn't exist then it looks for a file named "Halcyon.xml" in the same folder as the executable.  See note below about loading multiple INI files.
+* `gridmode` This accepts either `true` or `false` as an input.
+* `physics` This accepts the name of a physics engine plugin.  Currently only "basicphysics" and "InWorldz.PhysxPhysics" are available.
+* `gui` This accepts either `true` or `false` as an input, the default is `false`.
+* `console` This accepts either "basic", "rest", or can be left blank.  Default is either "basic" or the result of being blank, depending on other options.
+* `save_crashes` This accepts either `true` or `false` as an input, the default is `false`.
+* `crash_dir` This accepts a folder path relative to the executable. Defaults to `crashes`.  Any crashes will result in a new file being created in this folder, which will be created if it doesn't exit, with information about the crash.
+
+# Loading multiple INI files
+When loading multiple INI files the options in the `inifile` override the options in the `inidirectory` which override the options in the `inifilemaster`.
