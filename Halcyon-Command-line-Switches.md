@@ -14,10 +14,10 @@ The arguments below can be entered in the Windows style ("/key:value", "-key") o
 * `save_crashes` This accepts either `true` or `false` as an input, the default is `false`. If `true` this will activate the use of `crash_dir`.
 * `crash_dir` This accepts a folder path relative to the executable. Defaults to `crashes`.  Any crashes will result in a new file being created in this folder, which will be created if it doesn't exit, with information about the crash.
 
-# Loading multiple INI files
+## Loading multiple INI files
 When loading multiple INI files the options in the `inifile` override the options in the `inidirectory` which override the options in the `inifilemaster`.
 
-# Console types
+## Console types
 There are three console types available:
 * basic - a basic uncolored display of the log information in the terminal window.
 * rest - a RESTful api for accessing the region console. See the [doc](https://github.com/InWorldz/halcyon/tree/master/doc) directory for more details about how to connect.  The terminal window still displays log information as if "basic" has been specified.
