@@ -1,5 +1,3 @@
-# Installation
-
 Before the configuration and general installation procedure, please consider this overview to help plan your installation. 
 
 
