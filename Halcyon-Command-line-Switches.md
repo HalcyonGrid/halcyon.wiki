@@ -5,7 +5,7 @@ The arguments below can be entered in the Windows style ("/key:value", "-key") o
 * `logconfig` This accepts a relative or absolute path to an alternate log4net config file.  The default is `Halcyon.exe.config` located in the same folder as the executable.
     * Example: `--logconfig=/etc/halycon/region1.config`
 * `background` This accepts either `true` or `false` as an input, the default is `false`.  When `false` the region allows control via the local console.  When `true` the region disables control via the local console.
-* `inifilemaster` This accepts a file path relative to the executable or a URL to an HTTP server with the INI contents.  See note below about loading multiple INI files.
+* `inimaster` This accepts a file path relative to the executable or a URL to an HTTP server with the INI contents.  See note below about loading multiple INI files.
 * `inidirectory` This accepts a folder path relative to the executable. Loads all "*.ini" in that folder.  See note below about loading multiple INI files.
 * `inifile` This accepts a file path relative to the executable or a URL to an HTTP server with the INI contents. Defaults to "Halcyon.ini". If the specified file doesn't exist then it looks for a file named "Halcyon.xml" in the same folder as the executable.  See note below about loading multiple INI files.
 * `gridmode` This accepts either `true` or `false` as an input.
