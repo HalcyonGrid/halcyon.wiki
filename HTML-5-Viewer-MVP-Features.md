@@ -40,10 +40,7 @@ Features for **MVP**
 
 - Camera 
     - Needs 
-        - 1
-
-st
-			person 
+        - 1st person 
 
     - Later 
         - Fully
