@@ -4,4 +4,7 @@
 * [Contributing](Contributing)
 * [Development](Development)
 * [Reporting a problem](Issue reporting)
-* [Our development roadmap](Roadmap)
+* Future
+  * [Our development roadmap](Roadmap)
+  * HTML5 Viewer
+    * [HTML 5 Viewer MVP Features](HTML 5 Viewer MVP Features)
