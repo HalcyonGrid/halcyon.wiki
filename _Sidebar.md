@@ -1,5 +1,6 @@
 * [Home](Home)
 * [Configuration](Configuration)
+* [Halcyon Command line Switches](Halcyon Command line Switches)
 * Downloads
 * [Contributing](Contributing)
 * [Development](Development)
