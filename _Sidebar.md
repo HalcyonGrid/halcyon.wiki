@@ -1,3 +1,4 @@
+* [Home](Home)
 * Downloads
 * [Contributing](Contributing)
 * [Development](Development)
