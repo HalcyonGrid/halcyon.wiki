@@ -18,14 +18,11 @@
 		JWT token to auth against 
 
 - Set up and log in user presence 
-- Arbiter checks external (shared file/memcached) babylon
-	file. Performs diffs/rebuild if necessary. (see HTML5 Viewer MVP
-	High Level Features → Transformation Gateway) 
-- Message to download initial scene sent to arbiter 
-    - Initial scene data is downloaded 
-    - Transformation gateway on the arbiter sends initial
-		babylon file with diffs 
-
+- In the initial connection case, client requests initial flatbuffer update stream from simulator:
+  - Update stream contains base object data such as:
+    - Object ID (UUID and LocalId)
+    - Parent ID (local)
+    - Mesh information (UUID of mesh/sculpt for Arbiter gateway request)
 - Initial scene is optimized and rendered 
 - User presence data for all avatars on the region is
 	downloaded
