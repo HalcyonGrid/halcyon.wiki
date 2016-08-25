@@ -12,7 +12,7 @@
 - Arbiter connects to region if a connection doesn't already
 	exist 
     - Arbiter sends auth request to **JWT arbiter auth gateway** 
-    - **JWT ****arbiter ****auth gateway** checks the
+    - **JWT arbiter auth gateway** checks the
 		arbiter shared password 
     - Arbiter login message sent to simulator which contains a
 		JWT token to auth against 
