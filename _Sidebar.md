@@ -1,6 +1,8 @@
 * [Home](Home)
+* [Installation](Installation)
 * [Configuration](Configuration)
-* [Halcyon Command line Switches](Halcyon Command line Switches)
+* Running
+  * [Halcyon Command line Switches](Halcyon Command line Switches)
 * Downloads
 * [Contributing](Contributing)
 * [Development](Development)
