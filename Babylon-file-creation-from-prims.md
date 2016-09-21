@@ -1,11 +1,11 @@
-The babylon file format doesn't seem to have a way to group together multiple meshes into one object. This is problematic for multi-prim objects.
+The babylon file format groups objects together by parent ID. This is usable for multi-prim objects. However, we still have to deal with viewer faces that can have different materials assigned.
 
-Exporting for every individual prim is relatively straightforward:
+Looking at the file structure, exporting for every individual prim is relatively straightforward:
 For every face:
-* Collect all vertices 
-* Collect all indices
-* Collect all normals
-* Collect all UVs
+* Collect all vertices for all faces
+* Collect all indices for all faces
+* Collect all normals for all faces
+* Collect all UVs for all faces
 
 Then
 
