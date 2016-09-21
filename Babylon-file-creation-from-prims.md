@@ -17,7 +17,8 @@ Then for each prim:
 * Create a new multimaterial
 
 For each face:
-* Create a new material
+* Create a new multimaterial
 * Add the material for each face to the multimaterial
+* Create a new submesh
+* Add the face vertices/indices to the submesh
 
-Moving from prim face materials to babylon materials 
