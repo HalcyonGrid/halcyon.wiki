@@ -10,13 +10,17 @@ For every prim:
 Then for each prim:
 * Create a new entry in meshes
 * Give each prim mesh a unique ID
+    * Calculate the djb2 hash of the shape
+    * Calculate the djb2 hash of the materials
+    * Create the ID from those
 * Export all vertices (as "positions")
 * Export all normals (as "normals")
 * Export all UVs (as "uvs")
 * Export all indices (as "indices")
-* Create a new multimaterial
+* Export all materials (as "materials")
 
 For each face:
+* Create a new multimaterial
 * Add the material for each face to the multimaterial
 * Create a new submesh
 * Add the face vertices/indices to the submesh
