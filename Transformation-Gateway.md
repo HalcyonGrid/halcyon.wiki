@@ -33,4 +33,6 @@ throughput.
 # Misc notes
 
 The Transformation Gateway could likely be a bottleneck for the arbiter.
-Therefore we will make it stateless and possible to scale out.
+Therefore we will make it stateless and scalable perhaps a single
+arbiter utilizing multiple gateways.
+
