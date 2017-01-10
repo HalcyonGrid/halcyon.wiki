@@ -3,46 +3,48 @@ Before the configuration and general installation procedure, please consider thi
 
 ![Halcyon configuration infrastructure](http://dtf.com.mt/images/Halcyon_infrastructure.png)
 
-The service layer is primarily built from this github code source, altough there are some storage dependencies that will be briefly covered here.
+The service layer is primarily built from this github code source, although there are some storage dependencies that will be briefly covered here.
 
-Standalone mode version Grid mode is basically a question if you need to use this for personal or development use (standalone), or in a larger more dedicated setup (gridmode).
+Standalone mode vs Grid mode is basically a question of if you need to use this for personal or development use (standalone), or in a larger more dedicated setup (grid mode).  That said, the system does run slightly different in the two modes, so developers are encouraged to use grid mode when testing changes.
 
 ## Storage
 
 ### Types
 
-* Asset: Storage of immutable assets (better explanation is very much  welcome)
+* Asset: Storage of immutable assets (better explanation is very much welcome)
 * Inventory: All the users stuff
-* Datastorage: General server data, there exist a lot of different modules that use SQL as the default storage mechanism.
+* Data storage: General server data, there exist a lot of different modules that use SQL as the default storage mechanism.
 
-These default storage types is covered by a default mechanism, its not impossible to change the data layer in Halcyon, its just not done yet.
+These default storage types are covered by a default mechanism: it's possible to change the data layer in Halcyon, it's just not done yet.
 
-* Whip (Asset): Specialized peace of software for this purpose https://github.com/InWorldz/whip-server
+* Whip (Asset): Specialized peice of software for this purpose https://github.com/InWorldz/whip-server
 * Cassandra (Inventory): Performant key/value noSQL storage
-* MySQL: SQL storage (currently only MySQL is supported) works as the goto place for all non-performance related storage.
+* MySQL: SQL storage (currently only MySQL is supported) works as the go-to place for all non-performance related storage.
 
 ### Service
 
-In case of using grids, there exist 3 services mainly in use
+In case of using grids, there are 4 services mainly in use:
 
-* Halcyon: The main program, this can (if set) rely on a UserServer and a GridServer called "Grid mode"
-* GridServer: Basically divide the world in areas, allowing multiple servers to host multiple regios with access to one another.
+* Halcyon: The simulator, this can (if set) rely on a UserServer and a GridServer called "Grid mode"
+* GridServer: Coordinates the regions and is responsible for making sure each region can communicate.
 * UserServer: Abstraction of all user authentication to a single user service.
-* MessagegingServer: (Please provide a fitting description here)
+* MessagingServer: 
 
 
 # Installation of components
-
 Consider installing all storage related services inside a Virtual machine, this will allow us some abstraction in service, and therefore allows us to only install "on-demand" services on the local development environment.
-(VirtualBox with a Debian is working well)
+Windows with VirtualBox hosting Debian is working well for some of our developers.  Others run straight on the hardware under Ubuntu.
 
-## Installation guide of storage machine
+# (Optional) Install virtualization software
+Using virtualization technology can make your life easier, but is not required.
 
-### 1: Install Virtualbox
 Install: VirtualBox 5.0.22 for Windows hosts
 https://www.virtualbox.org/wiki/Downloads
 
-### 2: Install Debian 8.5 (Jessie) in Virtualbox
+# (Optional) Install cassandra 3.7 on Debian
+Cassandra is a very powerful tool if your grid is going to grow to having multiple millions of inventory items.  If you are just testing or developing, you can have the MySQL server handle the inventory instead.
+
+## Install Debian 8.5 (Jessie)
 Netinstall AMD64 found in https://www.debian.org/releases/jessie/debian-installer/
 
 * Memory: 4 Gb
@@ -51,8 +53,7 @@ Netinstall AMD64 found in https://www.debian.org/releases/jessie/debian-installe
 Use the default disk settings (full disk)
 Install with no modules but “SSH tools” and “Utilities”
 
-
-### 3: Install cassandra 3.7 on debian
+## Cassandra
 Cassandra default installation OS is Debian, use the following command to add the repo (in console or via ssh)
 
 These commands are executed as root
@@ -93,15 +94,15 @@ Update packages and install Java & Cassandra
 
 See more here https://wiki.apache.org/cassandra/DebianPackaging
 
-### 4: Install MySQL Database on Debian
+# Install MySQL Database
 
 ```
     aptitude install mysql-server
 ```
 
 
-### 5 Setup networking connectivity
-When all components have been installed, we want to ensure connectivity between the two virtual machines reliably.
+# Setup networking connectivity
+When all components have been installed, we want to ensure connectivity between the two machines reliably.
 
 On the Debian server, run the following command
 
@@ -134,7 +135,7 @@ Restart the network interface
 Inside the Virtual Machine, make sure the network card is connected to the host virtual adapter, so we can ping between the host and the virtual machine.
 
 
-### 6 MySQL Configuration
+### MySQL Configuration
 Edit the MySQL configuration /etc/mysql/my.cnf to use the following.
 
 ```
@@ -171,7 +172,7 @@ C:\Dev\halcyon\bin\hc-database.exe --init --type core -h 10.0.2.10 -u inworldz -
 
 
 
-### 7 Cassandra database status
+# Cassandra database status
 
 Test if the database is running: /etc/init.d/cassandra status
 
@@ -184,7 +185,7 @@ cqlsh
 Cassandra does not provide any monitoring by itself, use netstat -c to keep an eye on the incoming connections
 
 
-### Whip setup
+# Whip setup
 
 Run the following commands ( you may want to adjust the download link accordingly https://github.com/InWorldz/whip-server/releases)
 
