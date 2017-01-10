@@ -14,4 +14,6 @@
     * [HTML5 MVP Viewer Task List](HTML5 MVP Viewer Task List)
     * [HTML5 Viewer Login and Authentication Sequence](HTML5 Viewer Login and Authentication Sequence)
     * [Babylon file creation from prims](Babylon file creation from prims)
+  * HTML5 Arbiter
     * [Transformation Gateway](Transformation Gateway)
+    * [Arbiter ClientView](ArbiterClientView)
