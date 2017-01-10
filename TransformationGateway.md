@@ -20,3 +20,17 @@ as an externally callable application.
 
 ## Input/Output
 
+The flatbuffer format is binary, and therefore should be carried on a
+protocol that supports binary data directly. As inventing protocols
+should mostly be avoided, we'll use an async HTTP server (likely
+system.net.httplistener) and REST semantics to deliver transformations.
+
+Initial insight says the transforms will be mostly CPU bound. There is
+some I/O to pull assets, and these reads can be made async. Therefore
+an async HTTP server backed by a limited threadpool should maximize
+throughput.
+
+# Misc notes
+
+The Transformation Gateway could likely be a bottleneck for the arbiter.
+Therefore we will make it stateless and possible to scale out.
