@@ -7,9 +7,28 @@ describe the visual aspects. The flatbuffer version of a prim is based
 on the thoosa protobuf version. The required fields have been extracted
 below.
 
+## Primitive
+| type       | name                  |
+|:-----------|:----------------------|
+| Guid       | Id                    |
+| string     | Name                  |
+| string     | Description           |
+| Guid       | Sound                 |
+| byte       | SoundFlags            |
+| float      | SoundGain             |
+| float      | SoundRadius           |
+| Guid       | CreatorId             |
+| int        | ObjectFlags           |
+| uint       | LocalId               |
+| byte[]     | TextureAnimation      |
+| Vector3    | GroupPosition         |
+| Vector3    | OffsetPosition        |
+| Quaternion | RotationOffset        |
+| Vector3    | Velocity              |
+| Vector3    | AngularVelocityTarget |
+| Vector3    | AngularVelocity       |
 
 ## PrimitiveBaseShape
-
 | type            | name                |
 |:----------------|:--------------------|
 | byte            | ProfileCurve        |
