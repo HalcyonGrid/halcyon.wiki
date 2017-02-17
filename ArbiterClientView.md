@@ -53,4 +53,14 @@ optimization for changing groups. Once there is more than one instance
 of a group present however, our only response will have to be to
 rebuild a brand new group with the new primitive.
 
+When the client calls out to get a babylon mesh, it will pass not only
+the primitive and group hashes, but also the PrimUpdate message which
+contains the simulatorid, localid, the group mesh, and the primitive
+mesh.
+
+If the arbiter doesn't have the primitive or group cached that is being
+requested, it will call back to the simulator with the PrimUpdate
+message. If the primitive/group has changed since the PrimUpdate was
+generated, the simulator will pass back the updated primitive and group
+ids, using the localid to find the prim.
 
