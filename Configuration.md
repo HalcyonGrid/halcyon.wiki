@@ -62,25 +62,31 @@ ie. C:\MyWorld would hold all the grid related folders.
         \Region1 - holds region 1 configuration  
         \Region... - up to 10 regions  
 
-    See below for use of batch files to launch grid. One copy of Halcyon.ini may reside in the MyWorld folder and be referenced by all running region instances. A duplicate copy in the Bin folder for the grid services. 
+See below for use of batch files to launch grid. One copy of Halcyon.ini may reside in the MyWorld folder and be referenced by all running region instances; a duplicate copy in the Bin folder for the grid services. 
+
 Windows Icon settings for the grid services:  
 User Server  
  Target: C:\MyWorld\Bin\OpenSim.Grid.UserServer.exe  
  Start In: C:\MyWorld\Bin  
+
 Grid Server  
  Target: C:\MyWorld\Bin\OpenSim.Grid.GridServer.exe  
  Start In: C:\MyWorld\Bin  
+
 Message Server  
  Target: C:\MyWorld\Bin\OpenSim.Grid.MessagingServer.exe  
  Start In: C:\MyWorld\Bin  
+
 Aperture  
  Target: C:\MyWorld\Bin\aperture.exe  
  Start In: C:\MyWorld\Bin  
+
 Region 1  
  Target: C:\MyWorld\Halcyon.bat --inimaster=..\Halcyon.ini --inifile=Region1.ini
  Start In: C:\MyWorld\Region1
 
 At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid options that allow multiple regions per simulator instance.  
+
 The Region1.ini is a subset of the Halcyon.ini that contains only the region specific settings:  
 [Startup]  
 	; specified path to Region xml files when region_info_source = "filesystem".  
@@ -106,7 +112,7 @@ Medium grid size 11 - 100 regions
 1 VM for Whip Asset Server. May be Windows or Linux.  
 1 VM for each one of Region servers hosting 10 regions each. Currently Windows Server only. (Windows Web Server 2008 R2 works very well)  
     Region servers would each have an Aperture instance along with each region console run in it. Halcyon.ini setup is for each region server configuration and may use per region override as outlined for Single Server.  
-    At this size consider implementing one of the grid management programs. While it can use the batch file process, it becomes more tiedous with more region servers to keep up with.  
+    At this size consider implementing one of the grid management programs. While it can use the batch file process, it becomes more tedious with more region servers to keep up with.  
     Grid startup is the same order, where MySQL, Whip must be running before starting Grid services, then regions in all region servers.  
 
 Large grid size 101 - 1000+ regions  
