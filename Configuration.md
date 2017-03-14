@@ -82,7 +82,7 @@ Aperture
  Start In: C:\MyWorld\Bin  
 
 Region 1  
- Target: C:\MyWorld\Halcyon.bat --inimaster=..\Halcyon.ini --inifile=Region1.ini
+ Target: C:\MyWorld\Halcyon.bat --inimaster=..\Halcyon.ini --inifile=Region1.ini  
  Start In: C:\MyWorld\Region1
 
 At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid options that allow multiple regions per simulator instance.  
