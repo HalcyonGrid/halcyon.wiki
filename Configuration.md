@@ -62,7 +62,7 @@ Single server 1-10 regions
     The grid services each run in a console window. (In Windows 64 that would be the DOS window) and each region simulator runs in its own window. If the entire grid structure was placed in one folder it helps to organize how you can manage the grid. Each folder defined has a full copy of the compiled list of folders and programs.  
 ie. 
 ```
-    C:\MyWorld would hold all the grid related folders.  
+    C:\MyWorld - would hold all the grid related folders.  
         \Bin - holds the grid services configurations and supporting programs.  
         \Region1 - holds region 1 configuration  
         \Region... - up to 10 regions
