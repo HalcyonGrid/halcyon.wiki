@@ -85,7 +85,7 @@ Region 1
  Target: C:\MyWorld\Halcyon.bat --inimaster=..\Halcyon.ini --inifile=Region1.ini  
  Start In: C:\MyWorld\Region1
 
-At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid options that allow multiple regions per simulator instance.  
+At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid software that allows multiple regions per simulator instance.  
 
 The Region1.ini is a subset of the Halcyon.ini that contains only the region specific settings:  
 [Startup]  
