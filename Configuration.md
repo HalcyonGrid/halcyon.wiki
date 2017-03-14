@@ -113,7 +113,8 @@ Firewall settings:
  by port and application.
 
 **Medium grid size 11 - 100 regions**  
-    This requires either servers or virtual machines in a server to be set up to manage the higher load of expected user connections. Virtual Machines are presumed for this example. Needed: 
+    This requires either servers or virtual machines in a server to be set up to manage the higher load of expected user connections. Virtual Machines are presumed for this example.  
+Needed:  
 1 VM for web host. Linux or Windows Server.  
 1 VM for MySQL server. Linux.  
 1 VM for Grid services. Windows Server or Linux.  
