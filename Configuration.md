@@ -36,7 +36,8 @@ ie. upload price = $1, group price = $10 where those who are assigned $1 in worl
     ; Money Unit fee to create groups
     PriceGroupCreate = 10
     ; This is the account Money goes to for fees. Remember, economy requires that money circulates somewhere... even if it's an upload fee. The UUID is the user account assigned to be the World Bank.
-    CurrencyAccount = < userUUID > ```
+    CurrencyAccount = < userUUID > 
+```
 
 Full economy - full economy options apply. Needs website support to function.  
 ```[Economy]
@@ -48,8 +49,8 @@ Full economy - full economy options apply. Needs website support to function.
     ; Money Unit fee to create groups  
     PriceGroupCreate = 0  
     ; This is the account Money goes to for fees. Remember, economy requires that money circulates somewhere... even if it's an upload fee. The UUID is the user account assigned to be the World Bank.  
-    CurrencyAccount = < userUUID > ```
-
+    CurrencyAccount = < userUUID > 
+```
 
 Architecture Implementation -
     For each of these implementation options, it presumes you also have web hosting, MySQL server for the database access and Whip for Asset store management. If not, those are required in addition to the Halcyon setup. Halcyon can be operated without a website, but setting up one makes life a lot easier. Until it can be posted someplace for download, contact  <a href='https://github.com/vinhold'>@Vinhold</a> to get a copy of his open source .Net VB website for Halcyon based grids.
@@ -57,10 +58,12 @@ Architecture Implementation -
 Single server 1-10 regions 
     Server will need to have MySQL Server installed and Whip for asset management. It is convenient to also have website services for a grid website.  
     The grid services each run in a console window. (In Windows 64 that would be the DOS window) and each region simulator runs in its own window. If the entire grid structure was placed in one folder it helps to organize how you can manage the grid. Each folder defined has a full copy of the compiled list of folders and programs.  
-ie. ```C:\MyWorld would hold all the grid related folders.  
+ie. 
+```C:\MyWorld would hold all the grid related folders.  
         \Bin - holds the grid services configurations and supporting programs.  
         \Region1 - holds region 1 configuration  
-        \Region... - up to 10 regions```
+        \Region... - up to 10 regions
+```
 
 See below for use of batch files to launch grid. One copy of Halcyon.ini may reside in the MyWorld folder and be referenced by all running region instances; a duplicate copy in the Bin folder for the grid services. 
 
@@ -95,7 +98,7 @@ The Region1.ini is a subset of the Halcyon.ini that contains only the region spe
 	regionload_regionsdir = ".\Regions" 
 
 [Network]
-    http_listener_port = 9500						; Set to this region's port number
+    http_listener_port = 9500					; Set to this region's port number
 ```
 
 Grid start up Order:  
