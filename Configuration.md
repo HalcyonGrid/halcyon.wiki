@@ -27,7 +27,8 @@ No Economy - Default setting. No in world cash operation, any sales are $0.
 Economy Settings as Control of Features - uses prices on uploads and Group creation to limit who has access to those features. Only give the price amount set for each option to the individuals who will use them. 
 ie. upload price = $1, group price = $10 where those who are assigned $1 in world may upload items to the grid. Those who have $10 may upload and create groups. This option would be for those who would restrict any world guests / visitors to not allow upload in any location, while grid staff may upload or create groups in addition to any member group settings applied.
 
-```[Economy]
+```
+[Economy]
     ; In grid mode, this is the land XMLRPC server. Leave blank for normal functionality
     ; This process is called by the viewer to verify a land purchase and process it.
     LandServer = "http://Domain.com/path/landtool.aspx" ; (any web page able to support this process, php, or .Net flavor)
@@ -40,7 +41,8 @@ ie. upload price = $1, group price = $10 where those who are assigned $1 in worl
 ```
 
 Full economy - full economy options apply. Needs website support to function.  
-```[Economy]
+```
+[Economy]
     ; In grid mode, this is the land XMLRPC server. Leave blank for normal functionality  
     ; This process is called by the viewer to verify a land purchase and process it.  
     LandServer = "http://Domain.com/path/landtool.aspx" ; (any web page able to support this process, php, or .Net flavor)  
@@ -59,7 +61,8 @@ Single server 1-10 regions
     Server will need to have MySQL Server installed and Whip for asset management. It is convenient to also have website services for a grid website.  
     The grid services each run in a console window. (In Windows 64 that would be the DOS window) and each region simulator runs in its own window. If the entire grid structure was placed in one folder it helps to organize how you can manage the grid. Each folder defined has a full copy of the compiled list of folders and programs.  
 ie. 
-```C:\MyWorld would hold all the grid related folders.  
+```
+    C:\MyWorld would hold all the grid related folders.  
         \Bin - holds the grid services configurations and supporting programs.  
         \Region1 - holds region 1 configuration  
         \Region... - up to 10 regions
@@ -91,14 +94,15 @@ Region 1
 At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid software that allows multiple regions per simulator instance.  
 
 The Region1.ini is a subset of the Halcyon.ini that contains only the region specific settings:  
-```[Startup]  
+```
+    [Startup]  
 	; specified path to Region xml files when region_info_source = "filesystem".  
 	; default is "Regions" indicating the folder where the region xml files are.  
 	; May be set to an alternate path to load regions. (May be specified in an override ini file)  
 	regionload_regionsdir = ".\Regions" 
 
-[Network]
-    http_listener_port = 9500					; Set to this region's port number
+    [Network]
+        http_listener_port = 9500					; Set to this region's port number
 ```
 
 Grid start up Order:  
