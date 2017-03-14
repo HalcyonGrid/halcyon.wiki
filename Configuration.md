@@ -136,6 +136,7 @@ Needed:
 :loop  
 Halcyon.exe %*  
 if not errorlevel 0 goto loop  
-```
+```  
 
-    At this time, to stop a region instance, Ctrl C has to let the batch file know you want to stop. Then enter the Quit command in the console. Y when the batch process asks if you want to end the batch process. 
+    At this time, to stop a region instance, Ctrl C has to let the batch file know you want to stop. Then enter the Quit command in the console. Y when the batch process asks if you want to end the batch process.  
+
