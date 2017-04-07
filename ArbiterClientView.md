@@ -56,7 +56,7 @@ rebuild a brand new group with the new primitive.
 When the client calls out to get a babylon mesh, it will pass not only
 the primitive and group hashes, but also the PrimUpdate message which
 contains the simulatorid, localid, the group mesh, and the primitive
-mesh.
+mesh hash.
 
 If the arbiter doesn't have the primitive or group cached that is being
 requested, it will call back to the simulator with the PrimUpdate
@@ -64,3 +64,15 @@ message. If the primitive/group has changed since the PrimUpdate was
 generated, the simulator will pass back the updated primitive and group
 ids, using the localid to find the prim.
 
+## Message Flow
+
+* (simulator) SceneObjectPart fires SendPrimitiveToClient or the immediate version
+* (simulator) The virtual client view determines if the client has seen the group already
+    * If the client has seen the group already, the hash for the changed primitive is computed along with the new group hash calculated from cached primitive values and the new primitive value.
+    * If the client has not seen the group, the entire group hash with all primitive hashes is calculated.
+* The set of hashes is sent to the arbiter via the virtual client view for processing
+* The web client gets the message, and processing depends on its local cache:
+    * If the client already has the new group loaded in the simulator, it instances that group
+    * If the client already has the new group cached, it loads the group and instances appropriately
+    * If the client has the old version of the group cached without the new part, it loads the new part from the transform gateway, replaces the part, and instances/caches appropriately.
+    * If the client doesn't have anything cached, it loads the whole group from the transformation gateway and instances/caches appropriately.
