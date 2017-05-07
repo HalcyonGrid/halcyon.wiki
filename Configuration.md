@@ -32,6 +32,12 @@ NOTE: the <regname>.ini file may have any name, but for ease of making multiple 
 
 Todo... -Improve formatting- Split sections into separate pages...
 
+[VivoxVoice]
+    ; NOTE: This requires contacting Vivox and putting in an application with them for small non commercial grids.
+    ; ## Apply for Vivox at http://support.vivox.com/opensim/ for your free account. See listed terms there.
+
+Alternative is the newly added MOSES FreeSwitch module.
+
 Halcyon can have three Economy configuration modes:  
 **No Economy** - Default setting. No in world cash operation, any sales are $0.  
 
@@ -159,5 +165,5 @@ Halcyon.exe %*
 if not errorlevel 0 goto loop  
 ``` 
 
-At this time, to stop a region instance, enter Ctrl + C to let the batch file know you want to stop. Then enter the Quit command in the console. Y when the batch process asks if you want to end the batch process.
+At this time, to stop a region instance, enter Ctrl + C to let the batch file know you want to stop. Y when the batch process asks if you want to end the batch process. (Release 0.9.34 allowed the Ctrl + C to be a fast quit command.)
 
