@@ -91,18 +91,26 @@ Aperture
  Start In: C:\MyWorld\Bin  
 
 Region 1  
- Target: C:\MyWorld\Halcyon.bat --inimaster=..\Halcyon.ini --inifile=Region1.ini  
+ Target: C:\MyWorld\Halcyon.bat --inimaster=..\Halcyon.ini --inifile=Region.ini  
  Start In: C:\MyWorld\Region1
 
 At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid software that allows multiple regions per simulator instance.  
 
-The Region1.ini is a subset of the Halcyon.ini that contains only the region specific settings:  
+The Region.ini is a subset of the Halcyon.ini that contains only the region specific settings:  
 ```
-    [Startup]  
+    [Startup]
+	; Determine where to load the region information from.
+	; Defaults to "filesystem" if this setting isn't present
+	; Options: webserver - web server url for region xml data. regionload_webserver_url must be set up.
+	;          filesystem - local path to Regions folder for region xml files to load.
+	;                       regionload_regionsdir may be set up.
+	; region_info_source = "webserver"
+	region_info_source = "filesystem"
+
 	; specified path to Region xml files when region_info_source = "filesystem".  
 	; default is "Regions" indicating the folder where the region xml files are.  
-	; May be set to an alternate path to load regions. (May be specified in an override ini file)  
-	regionload_regionsdir = ".\Regions" 
+	; May be set to an alternate path to load regions.
+	regionload_regionsdir = "Regions" 
 
     [Network]
         http_listener_port = 9500					; Set to this region's port number
