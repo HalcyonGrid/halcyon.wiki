@@ -30,12 +30,14 @@ NOTE: the <regname>.ini file may have any name, but for ease of making multiple 
 
 ## Halcyon.ini configuration
 
+
 Todo... -Improve formatting- Split sections into separate pages...
 
+```
 [VivoxVoice]
     ; NOTE: This requires contacting Vivox and putting in an application with them for small non commercial grids.
     ; ## Apply for Vivox at http://support.vivox.com/opensim/ for your free account. See listed terms there.
-
+```
 Alternative is the newly added MOSES FreeSwitch module.
 
 Halcyon can have three Economy configuration modes:  
