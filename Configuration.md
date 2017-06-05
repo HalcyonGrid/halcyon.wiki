@@ -65,7 +65,7 @@ ie. upload price = $1, group price = $10 where those who are assigned $1 in worl
 ### Architecture Implementation  
 
 
-For each of these implementation options, it presumes you also have web hosting, MySQL server for the database access and Whip for Asset store management. If not, those are required in addition to the Halcyon setup. Halcyon can be operated without a website, but setting up one makes life a lot easier. Until it can be posted someplace for download, contact  <a href='https://github.com/vinhold'>@Vinhold</a> to get a copy of his open source .Net VB website for Halcyon based grids.
+For each of these implementation options, it presumes you also have web hosting, MySQL server for the database access and Whip for Asset store management. If not, those are required in addition to the Halcyon setup. Halcyon can be operated without a website, but setting up one makes life a lot easier. <a href='https://github.com/vinhold'>@Vinhold</a> has posted his My World open source .Net VB website for Halcyon based grids at <a href="http://www.myworldsrc.com/" target=_blank">My World Source</a>.
 
 
 **Single server 1-10 regions** 
