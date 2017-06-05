@@ -18,16 +18,6 @@ mono hc-database.exe --init --type core -h database_host -u database_username -p
 
 After these commands run successfully, you should make a copy of Halcyon.sample.ini in the bin/ folder, rename the copy to Halcyon.ini, and update it to reflect your MySQL and WHIP server locations.
 
-## Halcyon.exe Command Line Parameters:
-
---inimaster=<path>/Halcyon.ini - provides a way to tell where the Master Halcyon.ini is to be found. 
-      This way each region may be an override ini file that contains only the region specific controls.
-
---inifile=<regname>.ini - This identifies the region level override ini file if a master file is in use.
-NOTE: the <regname>.ini file may have any name, but for ease of making multiple copies, Region.ini saves a lot of time.
-
---logconfig=<path/filename> - This identifies a different copy of Halcyon.exe.config file that will get the log file and other configuration data that may be region specific. However, this has not proven to be all that useful, just creating another file to edit when the default Halcyon.log is just fine for the region. Adds more manual time for region setup.
-
 ## Halcyon.ini configuration
 
 
