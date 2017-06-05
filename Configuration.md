@@ -114,7 +114,8 @@ Region 1
 
 At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid software that allows multiple regions per simulator instance.  
 
-The Region.ini is a subset of the Halcyon.ini that contains only the region specific settings:  
+The Region.ini is a subset of the Halcyon.ini that contains only the region specific settings: 
+This example is set up to use the default region.xml file and includes the option to use the website source. 
 ```
     [Startup]
 	; Determine where to load the region information from.
@@ -123,6 +124,8 @@ The Region.ini is a subset of the Halcyon.ini that contains only the region spec
 	;          filesystem - local path to Regions folder for region xml files to load.
 	;                       regionload_regionsdir may be set up.
 	; region_info_source = "webserver"
+        ; regionload_webserver_url = "%WebsiteURL%/Regxml.aspx?Region=%RegUUID%"
+
 	region_info_source = "filesystem"
 
 	; specified path to Region xml files when region_info_source = "filesystem".  
