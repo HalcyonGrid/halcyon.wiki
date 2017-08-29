@@ -153,12 +153,17 @@ Needed:
     Use of a batch file when launched by desktop icons is very handy, each having process specific parameters set.  
     Example Windows Batch file:  
 ```Dos 
-@Echo off  
-:Halcyon Control Batch Program - Called by desktop icons to run Halcyon with parameters  
-:loop  
-Halcyon.exe %*  
-if not errorlevel 0 goto loop  
-``` 
+@Echo off
+:Halcyon Control Batch Program
+:loop
+Halcyon.exe %*
+@echo Error %errorlevel%
+:ErrorLevels 0=sim called restart, 1=Region Crashed, 63=Console Restart given, 64=Console shutdown
+if ERRORLEVEL 64 goto End
+goto loop
+:End
+Exit
 
-At this time, to stop a region instance, enter Ctrl + C to let the batch file know you want to stop. Y when the batch process asks if you want to end the batch process. (Release 0.9.34 allowed the Ctrl + C to be a fast quit command.)
+This batch file will only terminate if the commands: Shutdown, Quit or ctrl C are used.
+When using ctrl + C to let the batch file know you want to stop, enter Y when the batch process asks if you want to end the batch process. (Release 0.9.34 allowed the Ctrl + C to be a fast quit command.)
 
