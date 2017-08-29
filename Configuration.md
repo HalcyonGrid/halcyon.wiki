@@ -153,6 +153,7 @@ Needed:
     Use of a batch file when launched by desktop icons is very handy, each having process specific parameters set.  
     Example Windows Batch file:  
 ```Dos 
+
 @Echo off
 :Halcyon Control Batch Program
 :loop
@@ -164,6 +165,7 @@ goto loop
 :End
 Exit
 ...
+
 
 This batch file will only terminate if the commands: Shutdown, Quit or ctrl C are used.
 When using ctrl + C to let the batch file know you want to stop, enter Y when the batch process asks if you want to end the batch process. (Release 0.9.34 allowed the Ctrl + C to be a fast quit command.)
