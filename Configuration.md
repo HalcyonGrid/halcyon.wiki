@@ -75,9 +75,13 @@ ie.
 ```
     C:\MyWorld - would hold all the grid related folders.  
         \Bin - holds the grid services configurations and supporting programs.  
-        \Region1 - holds region 1 configuration  
-        \Region... - up to 10 regions
+        \9500 - holds region 1 configuration  
+        \9501 - second region folder
+         ...
+        \9509 - tenth region folder
 ```
+
+The region folder named for the port the region will run on helps to reduce manual maintenance of the regions in the host server. It also make is easy to see what ports were assigned to each region. This also become more important when using a website to manage estates and regions in the grid and being able to change server assignments there, not on the servers. Even if not using a website for management, the only place needed to set the region information would be the region.xml file. The less manual changes to be made in each region host server is less work in maintenance of the grid later on!
 
 See below for use of batch files to launch grid. One copy of Halcyon.ini may reside in the MyWorld folder and be referenced by all running region instances; a duplicate copy in the Bin folder for the grid services. 
 
@@ -100,7 +104,7 @@ Aperture
 
 Region 1  
  Target: C:\MyWorld\Halcyon.bat --inimaster=..\Halcyon.ini --inifile=Region.ini  
- Start In: C:\MyWorld\Region1
+ Start In: C:\MyWorld\9500
 
 At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid software that allows multiple regions per simulator instance.  
 
@@ -114,7 +118,7 @@ This example is set up to use the default region.xml file and includes the optio
 	;          filesystem - local path to Regions folder for region xml files to load.
 	;                       regionload_regionsdir may be set up.
 	; region_info_source = "webserver"
-        ; regionload_webserver_url = "%WebsiteURL%/Regxml.aspx?Region=%RegUUID%"
+        ; regionload_webserver_url = "%WebsiteURL%/Regxml.aspx?Region=%InternalIP%:9500"
 
 	region_info_source = "filesystem"
 
@@ -126,6 +130,7 @@ This example is set up to use the default region.xml file and includes the optio
     [Network]
         http_listener_port = 9500					; Set to this region's port number
 ```
+**NOTE:** Use of the %InternalIP%: port number provides a way to look up the region assigned to that server and port in the regionxml table of the website DB. This way there is no later changes to be made manually on the server if a region is changed and an new one is assigned to the server and port. %WebsiteURL% and %InternalIP% are replacement tags used in the MyWorld grid configuration. They are simply replaced with the indicated content.
 
 Grid start up Order:  
     1. Whip, 2. User Server, 3. Grid Server, 4. Message Server, 5. Aperture, 6. Start each region in order of preference.
