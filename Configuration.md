@@ -163,6 +163,7 @@ if ERRORLEVEL 64 goto End
 goto loop
 :End
 Exit
+...
 
 This batch file will only terminate if the commands: Shutdown, Quit or ctrl C are used.
 When using ctrl + C to let the batch file know you want to stop, enter Y when the batch process asks if you want to end the batch process. (Release 0.9.34 allowed the Ctrl + C to be a fast quit command.)
