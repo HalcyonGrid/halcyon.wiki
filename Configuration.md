@@ -81,9 +81,9 @@ ie.
         \9509 - tenth region folder
 ```
 
-The region folder named for the port the region will run on helps to reduce manual maintenance of the regions in the host server. It also make is easy to see what ports were assigned to each region. This also become more important when using a website to manage estates and regions in the grid and being able to change server assignments there, not on the servers. Even if not using a website for management, the only place needed to set the region information would be the region.xml file. The less manual changes to be made in each region host server is less work in maintenance of the grid later on!
+The region folder named for the port the region will run on helps to reduce manual maintenance of the regions in the host server. It also make it easy to see what ports were assigned to each region. This also becomes more important when using a website to manage estates and regions in the grid and being able to change server assignments there, not on the servers. Even if not using a website for management, the only place needed to set the region information would be the region.xml file. The less manual changes to be made in each region host server is less work in maintenance of the grid later on!
 
-See below for use of batch files to launch grid. One copy of Halcyon.ini may reside in the MyWorld folder and be referenced by all running region instances; a duplicate copy in the Bin folder for the grid services. 
+See below for use of batch files to launch grid. One copy of Halcyon.ini may reside in the MyWorld folder and be referenced by all running region instances in that server; a duplicate copy in the Bin folder for the grid services. 
 
 Windows Icon settings for the grid services:  
 User Server  
@@ -109,7 +109,7 @@ Region 1
 At the time this was documented, each region requires its own folder space for its data store and settings. This differs from other grid software that allows multiple regions per simulator instance.  
 
 The Region.ini is a subset of the Halcyon.ini that contains only the region specific settings: 
-This example is set up to use the default region.xml file and includes the option to use the website source. 
+This example is set up to use the default Regions/region.xml file and includes the option to use the website source. 
 ```
     [Startup]
 	; Determine where to load the region information from.
@@ -126,6 +126,27 @@ This example is set up to use the default region.xml file and includes the optio
 	; default is "Regions" indicating the folder where the region xml files are.  
 	; May be set to an alternate path to load regions.
 	regionload_regionsdir = "Regions" 
+
+    [Network]
+        http_listener_port = 9500					; Set to this region's port number
+```
+This region.ini example uses the website page call to get the region xml data:
+```
+    [Startup]
+	; Determine where to load the region information from.
+	; Defaults to "filesystem" if this setting isn't present
+	; Options: webserver - web server url for region xml data. regionload_webserver_url must be set up.
+	;          filesystem - local path to Regions folder for region xml files to load.
+	;                       regionload_regionsdir may be set up.
+	region_info_source = "webserver"
+        regionload_webserver_url = "%WebsiteURL%/Regxml.aspx?Region=%InternalIP%:9500"
+
+	;region_info_source = "filesystem"
+
+	; specified path to Region xml files when region_info_source = "filesystem".  
+	; default is "Regions" indicating the folder where the region xml files are.  
+	; May be set to an alternate path to load regions.
+	;regionload_regionsdir = "Regions" 
 
     [Network]
         http_listener_port = 9500					; Set to this region's port number
