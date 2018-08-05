@@ -1,5 +1,7 @@
 # Welcome to the Halcyon wiki!
 
+Please be sure to visit and search our [issue tracker](https://github.com/InWorldz/halcyon/issues) to find things you can help with!
+
 Useful pages:
 https://github.com/InWorldz/halcyon/releases
 * [Downloads](https://github.com/InWorldz/halcyon/releases) (Releases)
