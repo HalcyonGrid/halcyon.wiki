@@ -1,12 +1,13 @@
 * [Home](Home)
+* [Development](Development)
 * [Installation](Installation)
 * [Configuration](Configuration)
-* Running
-  * [Halcyon Command line Switches](Halcyon-Command-line-Switches)
-* Downloads
+* [Downloads](https://github.com/InWorldz/halcyon/releases)
 * [Contributing](Contributing)
-* [Development](Development)
+* [Supporting old and new grids](Grid-support)
 * [Reporting a problem](Issue-reporting)
+* Documentation
+  * [Halcyon Command line Switches](Halcyon-Command-line-Switches)
 * Future
   * [Our development roadmap](Roadmap)
   * HTML5 Viewer
