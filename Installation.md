@@ -29,6 +29,7 @@ In case of using grids, there are 4 services mainly in use:
 * GridServer: Coordinates the regions and is responsible for making sure each region can communicate.
 * UserServer: Abstraction of all user authentication to a single user service.
 * MessagingServer: Handles group messaging, IMs, and all other message traffic that's outside the local region.
+* Aperture: asset http manager handles asset calls by the viewer. This only needs to be set up one time per region server.
 
 
 # Installation of components
