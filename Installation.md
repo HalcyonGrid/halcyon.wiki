@@ -28,7 +28,7 @@ In case of using grids, there are 4 services mainly in use:
 * Halcyon: The simulator, this can (if set) rely on a UserServer and a GridServer called "Grid mode"
 * GridServer: Coordinates the regions and is responsible for making sure each region can communicate.
 * UserServer: Abstraction of all user authentication to a single user service.
-* MessagingServer: 
+* MessagingServer: Handles group messaging, IMs, and all other message traffic that's outside the local region.
 
 
 # Installation of components
