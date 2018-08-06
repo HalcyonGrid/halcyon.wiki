@@ -11,14 +11,14 @@ Standalone mode vs Grid mode is basically a question of if you need to use this 
 
 ### Types
 
-* Asset: Storage of immutable assets (better explanation is very much welcome)
-* Inventory: All the users stuff
+* Asset: Storage of immutable assets (better explanation is very much welcome).
+* Inventory: A directory service for the assets in the user's inventory.  Does not contain the assets themselves, just the folders and references to the actual assets that are stored on the Asset server.
 * Data storage: General server data, there exist a lot of different modules that use SQL as the default storage mechanism.
 
 These default storage types are covered by a default mechanism: it's possible to change the data layer in Halcyon, it's just not done yet.
 
 * Whip (Asset): Specialized peice of software for this purpose https://github.com/InWorldz/whip-server
-* Cassandra (Inventory): Performant key/value noSQL storage
+* Cassandra (Inventory): Performant key/value noSQL storage. Optional since MySQL can do the job, but Cassandra is faster at it.
 * MySQL: SQL storage (currently only MySQL is supported) works as the go-to place for all non-performance related storage.
 
 ### Service
@@ -33,7 +33,7 @@ In case of using grids, there are 4 services mainly in use:
 
 # Installation of components
 Consider installing all storage related services inside a Virtual machine, this will allow us some abstraction in service, and therefore allows us to only install "on-demand" services on the local development environment.
-Windows with VirtualBox hosting Debian is working well for some of our developers.  Others run straight on the hardware under Ubuntu.
+Windows with VirtualBox hosting Debian is working well for some of our developers.  Others run straight on the hardware under Ubuntu. Containers work too, but will be easier later after a few changes are put in place.
 
 # (Optional) Install virtualization software
 Using virtualization technology can make your life easier, but is not required.
