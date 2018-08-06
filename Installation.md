@@ -23,11 +23,11 @@ These default storage types are covered by a default mechanism: it's possible to
 
 ### Service
 
-In case of using grids, there are 4 services mainly in use:
+In case of using grids, there are 5 services mainly in use:
 
 * Halcyon: The simulator, this can (if set) rely on a UserServer and a GridServer called "Grid mode"
-* GridServer: Coordinates the regions and is responsible for making sure each region can communicate.
 * UserServer: Abstraction of all user authentication to a single user service.
+* GridServer: Coordinates the regions and is responsible for making sure each region can communicate.
 * MessagingServer: Handles group messaging, IMs, and all other message traffic that's outside the local region.
 * Aperture: asset http manager handles asset calls by the viewer. This only needs to be set up one time per region server.
 
