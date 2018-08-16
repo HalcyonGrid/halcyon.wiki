@@ -24,4 +24,4 @@ While there are several ways to go once you've decided you want to dig in, the b
 
 ## Deploying / Installing
 
-For what you need to get what you've compiled running, see the [Installation](https://github.com/InWorldz/halcyon/wiki/Installation) page.
+For what you need to get what you've compiled running, see the [Installation](https://github.com/HalcyonGrid/halcyon/wiki/Installation) page.

@@ -1,3 +1,3 @@
-For our development roadmap please look at our [milestones](https://github.com/InWorldz/halcyon/milestones) and our [issue backlog](https://github.com/InWorldz/halcyon/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Abacklog+).
+For our development roadmap please look at our [milestones](https://github.com/HalcyonGrid/halcyon/milestones) and our [issue backlog](https://github.com/HalcyonGrid/halcyon/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Abacklog+).
 
-For ideas that have been rejected, please see [our list of won't fix issues](https://github.com/InWorldz/halcyon/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3A%22won%27t+fix%22+).
+For ideas that have been rejected, please see [our list of won't fix issues](https://github.com/HalcyonGrid/halcyon/issues?utf8=%E2%9C%93&q=is%3Aissue+label%3A%22won%27t+fix%22+).

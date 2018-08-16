@@ -17,7 +17,7 @@ Standalone mode vs Grid mode is basically a question of if you need to use this 
 
 These default storage types are covered by a default mechanism: it's possible to change the data layer in Halcyon, it's just not done yet.
 
-* Whip (Asset): Specialized peice of software for this purpose https://github.com/InWorldz/whip-server
+* Whip (Asset): Specialized peice of software for this purpose https://github.com/HalcyonGrid/whip-server
 * Cassandra (Inventory): Performant key/value noSQL storage. Optional since MySQL can do the job, but Cassandra is faster at it.
 * MySQL: SQL storage (currently only MySQL is supported) works as the go-to place for all non-performance related storage.
 
@@ -188,13 +188,13 @@ Cassandra does not provide any monitoring by itself, use netstat -c to keep an e
 
 # Whip setup
 
-Run the following commands ( you may want to adjust the download link accordingly https://github.com/InWorldz/whip-server/releases)
+Run the following commands ( you may want to adjust the download link accordingly https://github.com/HalcyonGrid/whip-server/releases)
 
 ```
 aptitude install libboost-all-dev -y
 mkdir /etc/whip
 mkdir /etc/whip/assets
-wget https://github.com/InWorldz/whip-server/releases/download/v5.0/whip-v5.0.tar /etc/whip
+wget https://github.com/HalcyonGrid/whip-server/releases/download/v5.0/whip-v5.0.tar /etc/whip
 tar -xvf /etc/whip/whip-v5.0.tar
 useradd -M whip
 chown whip:whip /etc/whip -R

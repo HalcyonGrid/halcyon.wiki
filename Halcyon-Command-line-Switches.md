@@ -21,5 +21,5 @@ When loading multiple INI files the options in the `inifile` override the option
 ## Console types
 There are three console types available:
 * basic - a basic uncolored display of the log information in the terminal window.
-* rest - a RESTful api for accessing the region console. See the [doc](https://github.com/InWorldz/halcyon/tree/master/doc) directory for more details about how to connect.  The terminal window still displays log information as if "basic" has been specified.
+* rest - a RESTful api for accessing the region console. See the [doc](https://github.com/HalcyonGrid/halcyon/tree/master/doc) directory for more details about how to connect.  The terminal window still displays log information as if "basic" has been specified.
 * local - a color coded display of the log information in the terminal window.

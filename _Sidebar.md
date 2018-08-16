@@ -2,7 +2,7 @@
 * [Development](Development)
 * [Installation](Installation)
 * [Configuration](Configuration)
-* [Downloads](https://github.com/InWorldz/halcyon/releases)
+* [Downloads](https://github.com/HalcyonGrid/halcyon/releases)
 * [Contributing](Contributing)
 * [Supporting old and new grids](Grid-support)
 * [Reporting a problem](Issue-reporting)
