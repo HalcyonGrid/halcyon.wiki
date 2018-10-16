@@ -17,9 +17,8 @@ Standalone mode vs Grid mode is basically a question of if you need to use this 
 
 These default storage types are covered by a default mechanism: it's possible to change the data layer in Halcyon, it's just not done yet.
 
-* Whip (Asset): Specialized peice of software for this purpose https://github.com/HalcyonGrid/whip-server
-* Cassandra (Inventory): Performant key/value noSQL storage. Optional since MySQL can do the job, but Cassandra is faster at it.
-* MySQL: SQL storage (currently only MySQL is supported) works as the go-to place for all non-performance related storage.
+* Whip (Asset): Specialized piece of software for this purpose https://github.com/HalcyonGrid/whip-server
+* MySQL: SQL storage (currently only MySQL is supported) works as the go-to place for all non-asset storage.
 
 ### Service
 
@@ -42,58 +41,6 @@ Using virtualization technology can make your life easier, but is not required.
 Install: VirtualBox 5.0.22 for Windows hosts
 https://www.virtualbox.org/wiki/Downloads
 
-# (Optional) Install cassandra 3.7 on Debian
-Cassandra is a very powerful tool if your grid is going to grow to having multiple millions of inventory items.  If you are just testing or developing, you can have the MySQL server handle the inventory instead.
-
-## Install Debian 8.5 (Jessie)
-Netinstall AMD64 found in https://www.debian.org/releases/jessie/debian-installer/
-
-* Memory: 4 Gb
-* Network: Host Adapter
-
-Use the default disk settings (full disk)
-Install with no modules but “SSH tools” and “Utilities”
-
-## Cassandra
-Cassandra default installation OS is Debian, use the following command to add the repo (in console or via ssh)
-
-These commands are executed as root
-
-Open sources list, add Cassandra 3.7, then save in
-
-/etc/apt/sources.list
-
-```
-#Cassandra 3.7
-deb http://www.apache.org/dist/cassandra/debian 37x main
-deb-src http://www.apache.org/dist/cassandra/debian 37x main
-
-#Java 8
-deb http://http.debian.net/debian jessie-backports main
-```
-
-Add keys
-
-```
-    gpg --keyserver pgp.mit.edu --recv-keys F758CE318D77295D
-    gpg --export --armor F758CE318D77295D | apt-key add -
-
-    gpg --keyserver pgp.mit.edu --recv-keys 2B5C1B00
-    gpg --export --armor 2B5C1B00 | apt-key add -
-
-    gpg --keyserver pgp.mit.edu --recv-keys 0353B12C
-    gpg --export --armor 0353B12C | apt-key add -
-
-```
-Update packages and install Java & Cassandra
-
-```
-    aptitude update
-    aptitude install openjdk-8-jdk
-    aptitude install Cassandra
-```
-
-See more here https://wiki.apache.org/cassandra/DebianPackaging
 
 # Install MySQL Database
 
@@ -171,19 +118,6 @@ Given the default installation dir of halcyon was used on windows, adjust your r
 C:\Dev\halcyon\bin\hc-database.exe --init --type core -h 10.0.2.10 -u inworldz -p OperationPassword
 ```
 
-
-
-# Cassandra database status
-
-Test if the database is running: /etc/init.d/cassandra status
-
-try local connect
-
-```
-cqlsh
-```
-
-Cassandra does not provide any monitoring by itself, use netstat -c to keep an eye on the incoming connections
 
 
 # Whip setup
