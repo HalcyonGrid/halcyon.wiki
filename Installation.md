@@ -13,12 +13,14 @@ Standalone mode vs Grid mode is basically a question of if you need to use this 
 
 * Asset: Storage of immutable assets (better explanation is very much welcome).
 * Inventory: A directory service for the assets in the user's inventory.  Does not contain the assets themselves, just the folders and references to the actual assets that are stored on the Asset server.
-* Data storage: General server data, there exist a lot of different modules that use SQL as the default storage mechanism.
+* Data storage: General server data, there exist a lot of different modules that use SQL as the default storage mechanism. 
 
 These default storage types are covered by a default mechanism: it's possible to change the data layer in Halcyon, it's just not done yet.
 
 * Whip (Asset): Specialized piece of software for this purpose https://github.com/HalcyonGrid/whip-server
 * MySQL: SQL storage (currently only MySQL is supported) works as the go-to place for all non-asset storage.
+
+Note: MySQL database storage is defined in two groups of tables:  grid-wide database (**core**) tables, and region database (**RDB**) tables.  The `hc-database.exe` utility (see below) creates both groups of tables on the single database server, but for scalability, the RDB tables can be placed on multiple, separate database servers. These separate servers are defined in the `RdbHosts` and `RegionRdbMapping` tables in the core database.  If desired, there are two files in the Halcyon `bin` folder which allow the administrator to manually create the core and RDB database tables. These files are `inworldz-core-base.sql` and `inworldz-rdb-base.sql`, respectively.
 
 ### Service
 
